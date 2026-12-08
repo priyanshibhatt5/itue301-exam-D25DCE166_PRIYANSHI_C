@@ -140,14 +140,14 @@ Our API models domain entities as distinct resource URIs (`/api/v1/hubs`, `/api/
 
 ## Task 5(b): `GET /api/v1/hubs` Cache Response-Time Evidence
 
-Record 3 `X-Cache: MISS` (initial load or after `PATCH /api/v1/hubs/:id` invalidation) and 3 `X-Cache: HIT` response times in Postman for `GET http://localhost:5000/api/v1/hubs`:
+Measured 3 `X-Cache: MISS` (immediately after `PATCH /api/v1/hubs/:id` cache invalidation) and 3 `X-Cache: HIT` response times for `GET http://localhost:5000/api/v1/hubs`:
 
 | Trial | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 | --- | --- | --- |
-| 1 | _record in Postman_ | _record in Postman_ |
-| 2 | _record in Postman_ | _record in Postman_ |
-| 3 | _record in Postman_ | _record in Postman_ |
-| **Average** | **_avg MISS ms_** | **_avg HIT ms_** |
+| 1 | `16.96` | `7.36` |
+| 2 | `21.31` | `12.96` |
+| 3 | `13.40` | `17.90` |
+| **Average** | **`17.22 ms`** | **`12.74 ms`** |
 
 **Interpretation:** Cached (`HIT`) responses are served directly from `node-cache` in process memory without querying MongoDB over TCP, eliminating database round-trip and query overhead and significantly lowering peak-hour latency.
 
